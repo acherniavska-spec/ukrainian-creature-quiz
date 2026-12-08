@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Creature from Ukrainian Mythology Are You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: session blues and yellow, cross-stitch band as the one decorative move.
+   Layout: single centred column; the dark excerpt panel carries the folklore. */
+:root {
+  --bg: #e6f2fc;
+  --card: #ffffff;
+  --ink: #0a2a5e;
+  --muted: #476090;
+  --brand: #0057b8;
+  --brand-ink: #ffffff;
+  --sun: #ffd500;
+  --line: #b9d3ee;
+  --night: #0f1e3d;
+  --night-ink: #e9f1ff;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1530;
+    --card: #11224a;
+    --ink: #eaf2ff;
+    --muted: #a3b9de;
+    --brand: #3d82ee;
+    --line: #28437a;
+    --night: #070f22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1530;
+  --card: #11224a;
+  --ink: #eaf2ff;
+  --muted: #a3b9de;
+  --brand: #3d82ee;
+  --line: #28437a;
+  --night: #070f22;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 100%;
+}
+.band {
+  height: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='4' width='4' height='4' fill='%230057b8'/%3E%3Crect y='4' width='4' height='4' fill='%230057b8'/%3E%3Crect x='8' y='4' width='4' height='4' fill='%230057b8'/%3E%3Crect x='4' y='8' width='4' height='4' fill='%230057b8'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23ffd500'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+main { max-width: 720px; margin: 0 auto; padding: 28px 16px 48px; }
+header h1 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(34px, 8vw, 56px);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  text-wrap: balance;
+  color: var(--brand);
+}
+.eyebrow {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--sun);
+  color: #0a2a5e;
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.lead { color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
+.panel {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+}
+.btn {
+  font: inherit;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--brand);
+  color: var(--brand-ink);
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 26px;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.btn:focus-visible, .opt:focus-visible { outline-color: var(--ink); }
+.progress { display: flex; gap: 6px; margin: 0 0 8px; }
+.progress span { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+.progress span.done { background: var(--brand); }
+.progress span.now { background: var(--sun); }
+.count { font-family: var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+h2.q { font-family: var(--display); font-weight: 500; font-size: clamp(24px, 5vw, 32px); line-height: 1.2; margin: 0 0 18px; text-wrap: balance; }
+.opts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.opt {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px 14px 46px;
+  cursor: pointer;
+  position: relative;
+}
+.opt::before {
+  content: "";
+  position: absolute;
+  left: 16px; top: 50%;
+  width: 14px; height: 14px;
+  margin-top: -7px;
+  background: var(--line);
+  transform: rotate(45deg);
+}
+.opt:hover { border-color: var(--brand); }
+.opt.picked { border-color: var(--brand); background: var(--card); }
+.opt.picked::before { background: var(--sun); outline: 2px solid var(--brand); }
+.nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; min-height: 48px; }
+.hint { color: var(--muted); font-size: 15px; }
+
+/* results */
+.verdict { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 6px; font-size: 16px; }
+.mix { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 6vw, 38px); line-height: 1.1; margin: 0 0 18px; color: var(--brand); text-wrap: balance; text-transform: uppercase; }
+.creature { border-radius: 16px; overflow: hidden; border: 2px solid var(--line); background: var(--card); margin-bottom: 18px; }
+.creature-top { display: flex; gap: 16px; align-items: center; padding: 18px 20px; }
+.glyph { flex: none; width: 64px; height: 64px; color: var(--brand); }
+.glyph svg { width: 100%; height: 100%; display: block; }
+.creature h3 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 8vw, 52px); line-height: 1; margin: 0; text-transform: uppercase; }
+.ua { font-family: var(--display); font-size: 22px; color: var(--muted); letter-spacing: 0.04em; margin: 2px 0 0; }
+.tag { margin: 0; color: var(--muted); font-size: 15px; }
+blockquote.excerpt {
+  margin: 0;
+  background: var(--night);
+  color: var(--night-ink);
+  border-left: 8px solid var(--sun);
+  padding: 18px 20px;
+  font-size: 18px;
+}
+blockquote.excerpt p { margin: 0 0 10px; }
+blockquote.excerpt p:last-child { margin: 0; }
+.src { font-size: 14px; color: var(--muted); margin: 0; padding: 10px 20px 0; }
+.words { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px 18px; align-items: center; }
+.words b { font-family: var(--display); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; color: var(--muted); margin-right: 4px; }
+.chip { background: var(--sun); color: #0a2a5e; font-weight: 700; border-radius: 999px; padding: 2px 14px; font-size: 16px; }
+.all { margin: 26px 0 8px; }
+.all h4, .talk h4 { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 10px; font-size: 18px; }
+.bar { display: grid; grid-template-columns: 112px 1fr 24px; gap: 10px; align-items: center; margin: 6px 0; font-size: 16px; }
+.bar .track { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--brand); border-radius: 7px; }
+.bar.top .fill { background: var(--sun); box-shadow: inset 0 0 0 2px var(--brand); }
+.bar .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.talk { margin: 22px 0; }
+.talk ul { margin: 0; padding-left: 22px; }
+.talk li { margin: 4px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+.credit { font-size: 14px; color: var(--muted); border-top: 2px solid var(--line); padding-top: 14px; margin-top: 24px; }
+.credit a { color: var(--brand); }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: rise 0.25s ease-out; }
+  @keyframes rise { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 420px) {
+  .bar { grid-template-columns: 92px 1fr 22px; }
+  .creature-top { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<main>
+  <header>
+    <span class="eyebrow">Discover Ukraine</span>
+    <h1>Which creature from Ukrainian mythology are you?</h1>
+  </header>
+
+  <section id="intro" class="view" aria-labelledby="introTitle">
+    <p class="lead" id="introTitle">Answer 6 questions. Pick the answer that sounds most like you. Not every creature in Ukrainian folklore is friendly, and yours might not be either.</p>
+    <button class="btn" id="startBtn" type="button">Start</button>
+  </section>
+
+  <section id="quiz" class="view panel" hidden aria-live="polite">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <p class="count" id="count"></p>
+    <h2 class="q" id="question" tabindex="-1"></h2>
+    <ul class="opts" id="options"></ul>
+    <div class="nav">
+      <button class="btn ghost" id="backBtn" type="button">Back</button>
+      <span class="hint">Tap an answer to continue</span>
+    </div>
+  </section>
+
+  <section id="result" class="view" hidden aria-live="polite">
+    <p class="verdict">Your result</p>
+    <h2 class="mix" id="mixTitle" tabindex="-1"></h2>
+    <div id="cards"></div>
+    <div class="all">
+      <h4>Your scores</h4>
+      <div id="bars"></div>
+    </div>
+    <div class="talk">
+      <h4>Talk about it</h4>
+      <ul>
+        <li>Do you agree with your result? Which of your three words fits you best?</li>
+        <li>Which creature would your partner get? Guess first, then compare.</li>
+        <li>Which creature would you most like to meet? Which would you avoid?</li>
+      </ul>
+    </div>
+    <div class="actions">
+      <button class="btn" id="againBtn" type="button">Play again</button>
+    </div>
+  </section>
+
+  <p class="credit">
+    Excerpts: UkraineWorld, <a href="https://ukraineworld.org/en/articles/basics/ukrainian-mythology" target="_blank" rel="noopener">From Mavka to Chuhayster: Meet the Dark Beings of Ukrainian Mythology</a> (25 October 2024), by Lisa Chaikovska, in partnership with the Ukrainian Institute. Read the full article at the link for the rest of each creature's story.
+  </p>
+</main>
+
+<script>
+(function () {
+  // ---------- data ----------
+  var GLYPHS = {
+    house: '<path d="M8 24 L24 9 L40 24 M12 22 V39 H36 V22 M20 39 V28 H28 V39"/>',
+    leaf: '<path d="M10 38 C10 20 22 9 40 9 C40 28 30 39 10 38 Z M10 38 L28 20"/>',
+    clover: '<circle cx="17" cy="17" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="17" cy="31" r="7"/><circle cx="31" cy="31" r="7"/>',
+    whirl: '<path d="M24 24 C24 22 27 22 27 25 C27 29 21 29 21 24 C21 18 29 17 31 24 C33 32 21 35 17 27 C12 17 25 9 34 16 C42 23 36 38 24 39"/>',
+    moon: '<path d="M34 8 C22 8 12 17 12 28 C12 36 18 42 26 42 C32 42 37 39 40 34 C30 36 22 30 22 22 C22 16 27 11 34 8 Z"/>',
+    eye: '<path d="M5 26 C13 14 35 14 43 26 C35 38 13 38 5 26 Z"/><circle cx="24" cy="26" r="6"/><path d="M24 8 V13 M12 11 L15 15 M36 11 L33 15"/>'
+  };
+
+  var CREATURES = {
+    D: { name: "Domovyk", ua: "Домовик", tag: "House spirit", glyph: "house",
+      words: ["caring", "reliable", "organized"],
+      excerpt: [
+        `If you swear, let your house get messy, or otherwise make an unpleasant atmosphere in your home, Ukrainian folklore warns that you risk the wrath of Domovyk. As a Slavic household spirit, it can either be your protector or your curse, depending on how you treat it.`,
+        `He is usually described as a small man, sometimes hairy, living either in the attic or beside the threshold.`
+      ] },
+    M: { name: "Mavka", ua: "Мавка", tag: "Spirit of forests and mountains", glyph: "leaf",
+      words: ["creative", "free-spirited", "charming"],
+      excerpt: [
+        `Mavka, sometimes also called Nyavka, is an incredibly beautiful playful girl trapped between physical and paranormal worlds by her untimely death. Legend holds that she lives in the mountains and forests, which is where people saw her in the days of old.`,
+        `However, we should not forget that common folk used to fear that Mavka's ethereal beauty could lead to danger for wayward travelers, mostly men.`
+      ] },
+    L: { name: "Dolia", ua: "Доля", tag: "Spirit of fate", glyph: "clover",
+      words: ["optimistic", "lucky", "easygoing"],
+      excerpt: [
+        `Two rival sisters who govern human lives at different times, always invisibly accompanying people, are spirits known in Ukraine as Dolia and Nedolia.`,
+        `To put it simply, Dolya, the good sister, brings people luck, success, and protection from misfortune, while Nedolya brings bad luck, evil, and ruin.`
+      ] },
+    C: { name: "Chuhayster", ua: "Чугайстер", tag: "Forest god of the Carpathians", glyph: "whirl",
+      words: ["energetic", "adventurous", "cheerful"],
+      excerpt: [
+        `A forest god, unknown to other mythologies except for the Ukrainian Carpathians, who protects the folk from soul-takers like Mavka is known to us as Chuhayster.`,
+        `Chuhayster is a male spirit, usually described as an anthropomorphic huge hairy creature with bright blue eyes.`,
+        `Chuhayster was believed to have transformed into a sort of tornado, which earned him the nickname "windy grandpa."`
+      ] },
+    R: { name: "Mara", ua: "Мара", tag: "Spirit of bad dreams", glyph: "moon",
+      words: ["dreamy", "mysterious", "thoughtful"],
+      excerpt: [
+        `In Ukrainian mythology, an ancient pre-Christian, semi-corporeal creature that appears like a bad dream to confuse minds is called Mara. It is closely related to mare in English.`,
+        `Mara has solidly established itself in Ukrainian folklore with local sayings, like 'May Mara devour you!' and an unease expression 'It is as if Mara is wandering here.'`
+      ] },
+    V: { name: "Viy", ua: "Вій", tag: "The deadly gaze", glyph: "eye",
+      words: ["observant", "serious", "sharp-eyed"],
+      excerpt: [
+        `A gloomy old man whose eyelids sag to the ground preventing him from seeing is Viy. Be aware of him when his eyelids are raised as it is when no one can hide from his cursed view.`,
+        `The name stems from the Ukrainian word 'viyi,' which means eyelashes. This is indeed how Viy exercises his power -- he can bring destruction and ruin with the mere glare of his eyes.`
+      ] }
+  };
+
+  // Each question shows 4 of the 6 creatures; every creature appears in 4 questions.
+  var QUESTIONS = [
+    { q: "At a party, you are usually…", o: [
+      ["Chatting happily. Things always seem to go well for me.", "L"],
+      ["First on the dance floor.", "C"],
+      ["In a quiet corner, thinking about a hundred things.", "R"],
+      ["Watching everyone and noticing every detail.", "V"] ] },
+    { q: "Your friends would describe you as…", o: [
+      ["Caring and reliable.", "D"],
+      ["Free-spirited and creative.", "M"],
+      ["Mysterious and a bit of a dreamer.", "R"],
+      ["Serious and very observant.", "V"] ] },
+    { q: "Your plans are suddenly cancelled. What do you do?", o: [
+      ["Make a new plan and get organized.", "D"],
+      ["Go with the flow and enjoy the free time.", "M"],
+      ["Relax. I'm sure it will turn out for the best.", "L"],
+      ["Great! Time for a new adventure.", "C"] ] },
+    { q: "Your ideal evening is…", o: [
+      ["A walk through a forest or garden at sunset.", "M"],
+      ["A concert or festival, dancing until late.", "C"],
+      ["Staying up late with a book or a movie.", "R"],
+      ["A detective film where I guess the ending first.", "V"] ] },
+    { q: "What annoys you the most?", o: [
+      ["A messy home or a bad atmosphere.", "D"],
+      ["Nothing much. Bad luck never lasts long.", "L"],
+      ["Being told to sit still.", "C"],
+      ["People who hide the truth.", "V"] ] },
+    { q: "What is always in your bag?", o: [
+      ["Everything I might need: keys, tissues, snacks.", "D"],
+      ["A leaf or a stone from my last walk.", "M"],
+      ["A small lucky charm.", "L"],
+      ["Headphones and a book for sleepless nights.", "R"] ] }
+  ];
+
+  // SCORING START
+  function scoreAnswers(answers) {
+    var s = { D: 0, M: 0, L: 0, C: 0, R: 0, V: 0 };
+    answers.forEach(function (k) { if (k && s.hasOwnProperty(k)) s[k]++; });
+    return s;
+  }
+  function topCreatures(s) {
+    var max = Math.max.apply(null, Object.keys(s).map(function (k) { return s[k]; }));
+    return Object.keys(s).filter(function (k) { return s[k] === max; });
+  }
+  // SCORING END
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // ---------- state ----------
+  var state = { step: 0, answers: [], order: [] };
+  function newOrder() {
+    state.order = QUESTIONS.map(function (q) {
+      return shuffle([0, 1, 2, 3]);
+    });
+  }
+
+  var el = function (id) { return document.getElementById(id); };
+  var intro = el("intro"), quiz = el("quiz"), result = el("result");
+
+  function show(view) {
+    [intro, quiz, result].forEach(function (v) { v.hidden = v !== view; });
+  }
+
+  function svg(name) {
+    return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GLYPHS[name] + '</svg>';
+  }
+
+  function renderQuestion() {
+    var i = state.step, Q = QUESTIONS[i];
+    var prog = el("progress");
+    prog.innerHTML = "";
+    QUESTIONS.forEach(function (_, n) {
+      var s = document.createElement("span");
+      s.className = n < i ? "done" : n === i ? "now" : "";
+      prog.appendChild(s);
+    });
+    el("count").textContent = "Question " + (i + 1) + " of " + QUESTIONS.length;
+    el("question").textContent = Q.q;
+    var ul = el("options");
+    ul.innerHTML = "";
+    state.order[i].forEach(function (idx) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (state.answers[i] === Q.o[idx][1] ? " picked" : "");
+      b.textContent = Q.o[idx][0];
+      b.addEventListener("click", function () { choose(Q.o[idx][1], b); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    el("backBtn").style.visibility = i === 0 ? "hidden" : "visible";
+    show(quiz);
+  }
+
+  var busy = false;
+  function choose(key, btn) {
+    if (busy) return;
+    busy = true;
+    state.answers[state.step] = key;
+    Array.prototype.forEach.call(document.querySelectorAll(".opt"), function (o) { o.classList.remove("picked"); });
+    btn.classList.add("picked");
+    setTimeout(function () {
+      busy = false;
+      if (state.step < QUESTIONS.length - 1) {
+        state.step++;
+        renderQuestion();
+        el("question").focus({ preventScroll: true });
+      } else {
+        renderResult();
+      }
+    }, 260);
+  }
+
+  function renderResult() {
+    var scores = scoreAnswers(state.answers);
+    var tops = topCreatures(scores);
+    var names = tops.map(function (k) { return CREATURES[k].name; });
+    el("mixTitle").textContent = tops.length === 1
+      ? "You are " + names[0]
+      : "You are a mix of " + names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+
+    var cards = el("cards");
+    cards.innerHTML = "";
+    tops.forEach(function (k) {
+      var c = CREATURES[k];
+      var d = document.createElement("article");
+      d.className = "creature";
+      d.innerHTML =
+        '<div class="creature-top"><div class="glyph">' + svg(c.glyph) + '</div><div>' +
+        '<h3>' + c.name + '</h3><p class="ua">' + c.ua + '</p><p class="tag">' + c.tag + '</p></div></div>' +
+        '<blockquote class="excerpt">' + c.excerpt.map(function (p) { return "<p>" + p + "</p>"; }).join("") + '</blockquote>' +
+        '<p class="src">From the UkraineWorld article</p>' +
+        '<div class="words"><b>Words for you</b>' + c.words.map(function (w) { return '<span class="chip">' + w + '</span>'; }).join("") + '</div>';
+      cards.appendChild(d);
+    });
+
+    var bars = el("bars");
+    bars.innerHTML = "";
+    Object.keys(scores).sort(function (a, b) { return scores[b] - scores[a]; }).forEach(function (k) {
+      var row = document.createElement("div");
+      row.className = "bar" + (tops.indexOf(k) > -1 ? " top" : "");
+      row.innerHTML = '<span>' + CREATURES[k].name + '</span><div class="track"><div class="fill" style="width:' + (scores[k] / 4 * 100) + '%"></div></div><span class="n">' + scores[k] + '</span>';
+      bars.appendChild(row);
+    });
+
+    show(result);
+    el("mixTitle").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function start() {
+    state.step = 0;
+    state.answers = [];
+    newOrder();
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  el("startBtn").addEventListener("click", start);
+  el("againBtn").addEventListener("click", function () { show(intro); window.scrollTo(0, 0); });
+  el("backBtn").addEventListener("click", function () {
+    if (state.step > 0) { state.step--; renderQuestion(); }
+  });
+
+  // Keep progress across a republish.
+  if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
+    window.claude.hot.snapshot(function () { return state; });
+  }
+  function boot(saved) {
+    if (saved && saved.order && saved.order.length === QUESTIONS.length && saved.answers && saved.answers.length) {
+      state = saved;
+      if (state.answers.length >= QUESTIONS.length && state.answers.every(Boolean)) renderResult();
+      else renderQuestion();
+    } else {
+      newOrder();
+      show(intro);
+    }
+  }
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.ready) hot.ready(boot);
+  else boot(hot && hot.data ? hot.data : {});
+})();
+</script>
+</body>
+</html>
